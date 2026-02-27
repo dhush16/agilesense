@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered Project Intelligence and Management Tool">
+    <title>AgileSense AI | Project Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <nav class="navbar glass-panel">
+        <div class="logo">
+            <i class="fa-solid fa-chart-pie"></i>
+            <h1>AgileSense <span>AI</span></h1>
+        </div>
+        <div class="nav-links">
+            <button id="train-model-btn" class="btn btn-secondary">
+                <i class="fa-solid fa-brain"></i> Train AI
+            </button>
+        </div>
+    </nav>
+
+    <main class="dashboard container">
+        
+        <!-- Add Project Section -->
+        <section class="card glass-panel" id="add-project-section">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-folder-plus"></i> Add New Project</h2>
+                <p>Register a project to begin tracking</p>
+            </div>
+            <form id="add-project-form" class="form-group">
+                <div class="input-wrapper">
+                    <label for="project-name">Project Name</label>
+                    <input type="text" id="project-name" required placeholder="e.g. Phoenix Overhaul">
+                </div>
+                <div class="input-row">
+                    <div class="input-wrapper">
+                        <label for="project-budget">Budget ($)</label>
+                        <input type="number" id="project-budget" required placeholder="50000">
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="project-deadline">Deadline</label>
+                        <input type="date" id="project-deadline" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Project</button>
+            </form>
+            <div id="project-msg" class="message hidden"></div>
+        </section>
+
+        <!-- AI Prediction Section -->
+        <section class="card glass-panel" id="ai-prediction-section">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-wand-magic-sparkles"></i> AI Sprint Analysis</h2>
+                <p>Predict delays & calculate risk score based on sprint metrics</p>
+            </div>
+            
+            <div class="prediction-layout">
+                <form id="predict-form" class="form-group slide-in">
+                    <div class="input-wrapper">
+                        <label for="sprint-velocity">Sprint Velocity</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-person-running"></i>
+                            <input type="number" id="sprint-velocity" required placeholder="Points completed">
+                        </div>
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="sprint-bugs">Active Bugs</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-bug"></i>
+                            <input type="number" id="sprint-bugs" required placeholder="Critical/High bugs">
+                        </div>
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="sprint-hours">Hours Logged</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-clock"></i>
+                            <input type="number" id="sprint-hours" required placeholder="Total dev hours">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-accent"><i class="fa-solid fa-chart-line"></i> Analyze Sprint</button>
+                </form>
+
+                <!-- Results Area -->
+                <div id="results-area" class="results-container hidden">
+                    <div class="result-card glass-panel fade-in">
+                        <h3>Delay Prediction</h3>
+                        <div class="meter-container">
+                            <svg class="circular-meter" viewBox="0 0 100 100">
+                                <circle class="meter-bg" cx="50" cy="50" r="40"></circle>
+                                <circle id="delay-meter-fill" class="meter-fill" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                            </svg>
+                            <div class="meter-text">
+                                <span id="delay-prob-value">0%</span>
+                                <small>Probability</small>
+                            </div>
+                        </div>
+                        <p id="delay-status" class="status-badge">Awaiting Data</p>
+                    </div>
+
+                    <div class="result-card glass-panel fade-in delay-2">
+                        <h3>Risk Assessment</h3>
+                        <div class="risk-score-display">
+                            <span id="risk-score-value" class="score-large">0.0</span>
+                            <span class="score-max">/ 100</span>
+                        </div>
+                        <div class="risk-bar-container">
+                            <div id="risk-bar-fill" class="risk-bar-fill"></div>
+                        </div>
+                        <p id="risk-level" class="status-badge">Unknown</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-circle-info"></i>
+        <span id="toast-msg">Notification Message</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
